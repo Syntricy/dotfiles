@@ -1,0 +1,110 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 24,
+    "spacing": 0,
+    "margin-top": 0,
+    "margin-bottom": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+
+    "modules-left": ["sway/workspaces"],
+    "modules-center": [],
+    "modules-right": [
+        "custom/ipv6",
+        "network#wifi",
+        "network#eth",
+        "custom/battery",
+        "custom/disk",
+        "custom/load",
+        "cpu",
+        "custom/memory",
+        "pulseaudio",
+        "clock"
+    ],
+
+    "sway/workspaces": {
+        "format": "{value}",
+        "all-outputs": true,
+        "disable-scroll": true
+    },
+
+    "custom/ipv6": {
+        "exec": "/home/syntricy/.config/waybar/scripts/ipv6.sh",
+        "interval": 5,
+        "return-type": "json",
+        "tooltip": true
+    },
+
+    "network#wifi": {
+        "interface": "wlan0",
+        "interval": 2,
+        "format-wifi": "W: ( {signalStrength}% at {essid}) {ipaddr} |",
+        "format-disconnected": "W: down |",
+        "tooltip-format-wifi": "WiFi: {essid}\nSignal: {signalStrength}%\nFrequency: {frequency} GHz\nIP: {ipaddr}\nInterface: {ifname}",
+        "tooltip-format-disconnected": "wlan0\nState: disconnected"
+    },
+
+    "network#eth": {
+        "interface": "enp3s0f0",
+        "interval": 2,
+        "format-ethernet": "E: {ipaddr} |",
+        "format-linked": "E: linked |",
+        "format-disconnected": "E: down |",
+        "tooltip-format-ethernet": "Ethernet: {ifname}\nIP: {ipaddr}\nDown: {bandwidthDownBits}\nUp: {bandwidthUpBits}",
+        "tooltip-format-disconnected": "Ethernet: {ifname}\nState: no carrier (cable unplugged)"
+    },
+
+    "custom/battery": {
+        "exec": "/home/syntricy/.config/waybar/scripts/battery.sh",
+        "interval": 10,
+        "return-type": "json",
+        "tooltip": true
+    },
+
+    "custom/disk": {
+        "exec": "/home/syntricy/.config/waybar/scripts/disk.sh",
+        "interval": 30,
+        "return-type": "json",
+        "tooltip": true
+    },
+
+    "custom/load": {
+        "exec": "/home/syntricy/.config/waybar/scripts/load.sh",
+        "interval": 2,
+        "return-type": "json",
+        "tooltip": true
+    },
+
+    "custom/memory": {
+        "exec": "/home/syntricy/.config/waybar/scripts/memory.sh",
+        "interval": 2,
+        "return-type": "json",
+        "tooltip": true
+    },
+
+    "cpu": {
+        "interval": 2,
+        "format": "C: {usage}% |",
+        "states": {
+            "critical": 85
+        },
+        "tooltip-format": "CPU usage: {usage}%\nLoad: {load}"
+    },
+
+    "pulseaudio": {
+        "format": "S: {volume}% |",
+        "format-muted": "S: muted |",
+        "format-source": "S: {volume}% |",
+        "scroll-step": 5,
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-click-right": "pavucontrol",
+        "tooltip-format": "{desc}\nVolume: {volume}%"
+    },
+
+    "clock": {
+        "interval": 1,
+        "format": "{:%Y-%m-%d %H:%M:%S}",
+        "tooltip-format": "{:%A, %B %d, %Y\nISO week %V\n\n%H:%M:%S}"
+    }
+}

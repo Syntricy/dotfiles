@@ -1,0 +1,70 @@
+* {
+    font-family: monospace;
+    font-size: 11px;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: #111111;
+    color: #eeeeee;
+    border-bottom: 1px solid #333333;
+}
+
+/* Workspaces (Upper Left) */
+#workspaces button {
+    padding: 0 6px;
+    color: #777777;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+}
+
+#workspaces button.active {
+    color: #2ecc71; /* Green for current active workspace */
+    font-weight: bold;
+}
+
+#workspaces button:hover {
+    background: #222222;
+    color: #eeeeee;
+}
+
+/* Center Clock */
+#clock {
+    color: #eeeeee;
+    font-weight: bold;
+}
+
+/* Hardware Stats & Audio */
+#cpu, #memory, #pulseaudio {
+    padding: 0 6px;
+    color: #cccccc;
+}
+
+/* CPU / RAM Warning Colors (Red when usage is high) */
+#cpu.warning, #memory.warning {
+    color: #e74c3c;
+}
+
+/* Battery States */
+#battery {
+    padding: 0 6px;
+    color: #2ecc71; /* Default green */
+}
+
+#battery.discharging {
+    color: #cccccc;
+}
+
+#battery.charging {
+    color: #2ecc71; /* Green when charging */
+}
+
+#battery.critical:not(.charging) {
+    color: #e74c3c; /* Red when critically low */
+    font-weight: bold;
+}
+
+#pulseaudio.muted {
+    color: #e74c3c;
+}

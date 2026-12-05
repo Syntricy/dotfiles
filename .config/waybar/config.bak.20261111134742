@@ -1,0 +1,44 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 22,
+    "spacing": 10,
+    "modules-left": ["hyprland/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": ["cpu", "memory", "battery", "pulseaudio"],
+
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "all-outputs": true,
+        "on-click": "activate"
+    },
+
+    "clock": {
+        "format": "{:%A, %b %d - %H:%M:%S}",
+        "interval": 1,
+        "tooltip": false
+    },
+
+    "cpu": {
+        "format": "CPU: {usage}%",
+        "interval": 2
+    },
+
+    "memory": {
+        "format": "RAM: {percentage}%",
+        "interval": 2
+    },
+
+    "battery": {
+        "format": "BAT: {capacity}%",
+        "format-charging": "BAT: {capacity}% [Charging]",
+        "format-discharging": "BAT: {capacity}% [Discharging]",
+        "format-full": "BAT: Full",
+        "interval": 30
+    },
+
+    "pulseaudio": {
+        "format": "VOL: {volume}%",
+        "format-muted": "VOL: Muted"
+    }
+}

@@ -1,0 +1,90 @@
+* {
+    font-family: monospace;
+    font-size: 11px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+/* Workspaces */
+#workspaces button {
+    padding: 0 6px;
+    color: #888888;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+}
+
+#workspaces button.focused {
+    color: #ffffff;
+    font-weight: bold;
+    border-bottom: 2px solid #ff9e9e; /* light red underline */
+}
+
+#workspaces button:hover {
+    background: #222222;
+    color: #ffffff;
+}
+
+/* i3status-looking segments: separators are part of each module's format */
+#custom-ipv6,
+#network,
+#custom-battery,
+#custom-disk,
+#custom-load,
+#custom-memory,
+#cpu,
+#pulseaudio,
+#clock {
+    padding: 0 2px;
+    margin: 0;
+    color: #ffffff;
+}
+
+/* Battery: red when low, white around mid, green when (nearly) full */
+#custom-battery.critical,
+#custom-battery.unknown {
+    color: #ff5555;
+    font-weight: bold;
+}
+
+#custom-battery.medium {
+    color: #ffffff;
+}
+
+#custom-battery.high {
+    color: #2ecc71;
+}
+
+/* CPU / RAM / disk: white when low, red at 85%+ usage */
+#cpu.critical,
+#custom-memory.critical,
+#custom-disk.critical {
+    color: #ff5555;
+    font-weight: bold;
+}
+
+#custom-memory.ok,
+#custom-disk.ok {
+    color: #ffffff;
+}
+
+/* Sound: red when muted */
+#pulseaudio.muted {
+    color: #ff5555;
+}
+
+/* Tooltips */
+tooltip {
+    background: #000000;
+    border: 1px solid #444444;
+}
+
+tooltip label {
+    color: #ffffff;
+}
