@@ -125,3 +125,48 @@ export PATH="$HOME/.config/emacs/bin:$PATH"
 
 # opencode
 export PATH=/home/syntricy/.opencode/bin:$PATH
+
+# ── dotfiles backup ──────────────────────────────────────────────────────────
+# Type `backup` to copy your live configs into the repo and push to GitHub.
+export DOTFILES="${DOTFILES:-$HOME/dotfiles}"
+
+backup() {
+  local repo="$DOTFILES"
+  local -a dirs=(sway hypr kitty mako nvim rofi waybar)
+  local -a files=(.zshrc .p10k.zsh)
+  local d f
+
+  if [[ ! -d "$repo/.git" ]]; then
+    print -u2 "backup: no dotfiles repo at $repo"
+    print -u2 "backup: clone it with: git clone https://github.com/Syntricy/dotfiles.git $repo"
+    return 1
+  fi
+
+  for d in "${dirs[@]}"; do
+    [[ -d "$HOME/.config/$d" ]] || continue
+    # Already symlinked into the repo? Nothing to copy.
+    [[ "$(readlink -f "$HOME/.config/$d")" == "$(readlink -f "$repo/.config/$d")" ]] && continue
+    mkdir -p "$repo/.config/$d"
+    cp -a "$HOME/.config/$d/." "$repo/.config/$d/"
+  done
+
+  for f in "${files[@]}"; do
+    [[ -f "$HOME/$f" ]] || continue
+    [[ "$(readlink -f "$HOME/$f")" == "$(readlink -f "$repo/$f")" ]] && continue
+    cp -L "$HOME/$f" "$repo/$f"
+  done
+
+  git -C "$repo" add -A
+  if git -C "$repo" diff --cached --quiet; then
+    print "backup: already up to date"
+    return 0
+  fi
+
+  git -C "$repo" commit -m "backup: $(date '+%Y-%m-%d %H:%M:%S')" || return 1
+  if git -C "$repo" push; then
+    print "backup: pushed to $(git -C "$repo" remote get-url origin)"
+  else
+    print -u2 "backup: committed locally, but push failed"
+    return 1
+  fi
+}
