@@ -79,6 +79,18 @@ for dir in .config/*; do
 done
 ```
 
+## Backing up changes
+
+After editing your live configs, run:
+
+```sh
+backup
+```
+
+This copies the tracked configs into the repo, commits, and pushes to GitHub.
+`backup` is defined in `.zshrc`; it uses `$DOTFILES` (default `~/dotfiles`) as
+the repo location.
+
 ## Notes
 
 - Machine-specific values may need editing after install:
