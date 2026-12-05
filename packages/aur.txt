@@ -1,0 +1,6 @@
+# AUR packages (installed with yay/paru -S --needed)
+
+waypaper
+vscodium-bin
+ttf-ms-fonts
+ttf-meslo-nerd

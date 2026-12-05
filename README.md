@@ -1,6 +1,7 @@
 # dotfiles
 
-My personal Linux desktop configuration files.
+My personal Arch Linux desktop configuration, plus a bootstrap script to
+rebuild the same setup after a fresh install or distro hop.
 
 ## Contents
 
@@ -13,10 +14,49 @@ My personal Linux desktop configuration files.
 ├── nvim/     # Neovim
 ├── rofi/     # Rofi launcher
 └── waybar/   # Waybar status bar
-.zshrc        # Zsh shell configuration
+install.sh    # Bootstrap script
+packages/
+├── arch.txt  # Official repo packages
+└── aur.txt   # AUR packages
+.zshrc        # Zsh configuration (Oh My Zsh + Powerlevel10k)
+.p10k.zsh     # Powerlevel10k prompt configuration
 ```
 
-## Installation
+## Fresh install (Arch Linux)
+
+```sh
+git clone https://github.com/Syntricy/dotfiles.git
+cd dotfiles
+./install.sh
+```
+
+The script will:
+
+1. Install the packages in `packages/arch.txt` and `packages/aur.txt`
+   (building `yay` first if no AUR helper is present).
+2. Install Oh My Zsh and the Powerlevel10k theme.
+3. Back up any existing configs to `~/.config-backup-<timestamp>/`.
+4. Symlink this repo's configs into `~/.config/` and `.zshrc` / `.p10k.zsh`
+   into `$HOME`.
+5. Set zsh as your default shell.
+
+Useful flags:
+
+```sh
+./install.sh --configs-only   # only back up and symlink, no packages/shell
+./install.sh --no-packages    # skip package installation
+./install.sh --no-shell       # skip Oh My Zsh / p10k / chsh
+./install.sh --yes            # non-interactive
+```
+
+Afterwards, log out and back in, then start your session:
+
+```sh
+uwsm start sway.desktop
+uwsm start hyprland.desktop
+```
+
+## Manual install (other distros)
 
 Clone the repository and copy (or symlink) the files into your home directory:
 
@@ -26,13 +66,14 @@ cd dotfiles
 
 # Copy the configs
 cp -r .config/* ~/.config/
-cp .zshrc ~/.zshrc
+cp .zshrc .p10k.zsh ~/
 ```
 
 Or symlink them instead of copying:
 
 ```sh
 ln -sf "$PWD/.zshrc" ~/.zshrc
+ln -sf "$PWD/.p10k.zsh" ~/.p10k.zsh
 for dir in .config/*; do
   ln -sfn "$PWD/$dir" "$HOME/.config/$(basename "$dir")"
 done
@@ -40,5 +81,9 @@ done
 
 ## Notes
 
+- Machine-specific values may need editing after install:
+  - `~/.config/hypr/monitors.lua` — monitor names and positions
+  - `~/.config/waybar/config` — network interface names (`enp3s0f0`, `wlan0`)
+- GPU drivers, a display manager, and the Skyrim cursor theme are not handled
+  by `install.sh`.
 - Backups (`*.bak.*`) are included for reference and can be ignored.
-- Some configs reference local paths or installed packages; adjust as needed for your machine.

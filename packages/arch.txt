@@ -1,0 +1,59 @@
+# Official Arch repository packages (installed with: sudo pacman -S --needed)
+
+# --- base tools ---
+base-devel
+git
+curl
+
+# --- shell ---
+zsh
+
+# --- window managers / session ---
+sway
+hyprland
+uwsm
+
+# --- desktop components ---
+waybar
+wmenu
+rofi
+mako
+swayidle
+swaylock
+grim
+slurp
+swappy
+awww
+pavucontrol
+brightnessctl
+playerctl
+blueman
+
+# --- terminals / editors ---
+kitty
+neovim
+emacs
+
+# --- applications ---
+firefox
+anki
+# dolphin        # KDE file manager; uncomment if you want it
+
+# --- audio / network / portals ---
+pipewire
+wireplumber
+pipewire-pulse
+networkmanager
+bluez
+bluez-utils
+polkit
+xdg-desktop-portal
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+
+# --- fonts ---
+otf-font-awesome
+noto-fonts
+noto-fonts-emoji
+
+# NOTE: swaynag is shipped with the sway package, so it is not listed here.
