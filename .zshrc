@@ -175,8 +175,80 @@ backup() {
 # `update` = copy live configs into the repo, commit, and push (same as backup).
 alias update='backup'
 
-# `dotpull` = pull the latest dotfiles from GitHub. The configs are symlinked
-# into the repo, so pulled changes are live immediately.
+# `dotpull` = pull the latest dotfiles from GitHub and apply them to this
+# machine: backs up any live copies that differ, copies the repo's configs
+# into ~/.config and ~, then reloads running apps where possible.
+# (Inverse of `backup`: backup goes live -> repo, dotpull goes repo -> live.)
 dotpull() {
-  git -C "$DOTFILES" pull --ff-only && print "dotpull: dotfiles updated"
+  local repo="$DOTFILES"
+  local stamp backup
+  local -a dirs=(sway hypr kitty mako nvim rofi waybar)
+  local -a files=(.zshrc .p10k.zsh)
+  local d f src dest changed=0
+
+  if [[ ! -d "$repo/.git" ]]; then
+    print -u2 "dotpull: no dotfiles repo at $repo"
+    print -u2 "dotpull: clone it with: git clone https://github.com/Syntricy/dotfiles.git $repo"
+    return 1
+  fi
+
+  # 1. Latest from GitHub. Offline is not fatal: apply the local repo state.
+  if ! git -C "$repo" pull --ff-only; then
+    print -u2 "dotpull: pull failed (offline or diverged) - applying the local repo anyway"
+  fi
+
+  stamp="$(date +%Y%m%d-%H%M%S)"
+  backup="$HOME/.config-backup-$stamp"
+
+  # 2. Copy repo -> $HOME. Anything that differs is backed up first.
+  for d in "${dirs[@]}"; do
+    src="$repo/.config/$d"
+    dest="$HOME/.config/$d"
+    [[ -d "$src" ]] || continue
+
+    # Already a symlink into the repo? It is live already.
+    [[ -L "$dest" && "$(readlink -f "$dest")" == "$(readlink -f "$src")" ]] && continue
+
+    if [[ -e "$dest" || -L "$dest" ]] && ! diff -rq "$src" "$dest" >/dev/null 2>&1; then
+      mkdir -p "$backup/.config"
+      cp -a "$dest" "$backup/.config/" || { print -u2 "dotpull: could not back up $dest"; return 1 }
+      changed=1
+      print "dotpull: backed up ~/.config/$d"
+    fi
+
+    mkdir -p "$dest"
+    cp -a "$src/." "$dest/"
+    print "dotpull: applied ~/.config/$d"
+  done
+
+  for f in "${files[@]}"; do
+    src="$repo/$f"
+    dest="$HOME/$f"
+    [[ -f "$src" ]] || continue
+
+    [[ -L "$dest" && "$(readlink -f "$dest")" == "$(readlink -f "$src")" ]] && continue
+
+    if [[ -e "$dest" || -L "$dest" ]] && ! cmp -s "$src" "$dest"; then
+      mkdir -p "$backup"
+      cp -a "$dest" "$backup/$f" || { print -u2 "dotpull: could not back up $dest"; return 1 }
+      changed=1
+      print "dotpull: backed up ~/$f"
+    fi
+
+    cp -f "$src" "$dest"
+    print "dotpull: applied ~/$f"
+  done
+
+  # 3. Reload what is running so the new config is used right away.
+  pgrep -x sway     >/dev/null 2>&1 && swaymsg reload        >/dev/null 2>&1
+  pgrep -x Hyprland >/dev/null 2>&1 && hyprctl reload        >/dev/null 2>&1
+  pgrep -x waybar   >/dev/null 2>&1 && pkill -SIGUSR2 -x waybar >/dev/null 2>&1
+  pgrep -x mako     >/dev/null 2>&1 && makoctl reload        >/dev/null 2>&1
+  pgrep -x kitty    >/dev/null 2>&1 && pkill -SIGUSR1 -x kitty  >/dev/null 2>&1
+
+  print ""
+  print "dotpull: done (repo at $(git -C "$repo" rev-parse --short HEAD))"
+  (( changed )) && print "dotpull: previous files saved in $backup"
+  print "dotpull: reload your shell with:  exec zsh"
+  print "dotpull: restart apps that did not reload themselves (e.g. nvim)"
 }

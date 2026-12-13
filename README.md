@@ -91,6 +91,20 @@ This copies the tracked configs into the repo, commits, and pushes to GitHub.
 `backup` is defined in `.zshrc`; it uses `$DOTFILES` (default `~/dotfiles`) as
 the repo location.
 
+## Applying changes on another machine
+
+After pushing with `backup`, run this on the other machine:
+
+```sh
+dotpull
+```
+
+`dotpull` pulls the repo and copies its configs into `~/.config` and `$HOME`
+(the inverse of `backup`). Live files that differ are backed up to
+`~/.config-backup-<timestamp>/` first, and Sway/Hyprland/Waybar/Mako/Kitty are
+reloaded automatically when they are running. Start a new shell (`exec zsh`)
+to pick up `.zshrc` changes.
+
 ## Notes
 
 - Machine-specific values may need editing after install:
