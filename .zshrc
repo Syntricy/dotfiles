@@ -170,3 +170,13 @@ backup() {
     return 1
   fi
 }
+
+# ── shortcuts ────────────────────────────────────────────────────────────────
+# `update` = copy live configs into the repo, commit, and push (same as backup).
+alias update='backup'
+
+# `dotpull` = pull the latest dotfiles from GitHub. The configs are symlinked
+# into the repo, so pulled changes are live immediately.
+dotpull() {
+  git -C "$DOTFILES" pull --ff-only && print "dotpull: dotfiles updated"
+}

@@ -1,6 +1,6 @@
 {
     "layer": "top",
-    "position": "top",
+    "position": "bottom",
     "height": 24,
     "spacing": 0,
     "margin-top": 0,
@@ -8,7 +8,7 @@
     "margin-left": 0,
     "margin-right": 0,
 
-    "modules-left": ["sway/workspaces"],
+    "modules-left": ["sway/workspaces", "hyprland/workspaces"],
     "modules-center": [],
     "modules-right": [
         "custom/ipv6",
@@ -26,7 +26,15 @@
     "sway/workspaces": {
         "format": "{value}",
         "all-outputs": true,
-        "disable-scroll": true
+        "disable-scroll": true,
+        "on-click": "activate"
+    },
+
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "all-outputs": true,
+        "disable-scroll": true,
+        "on-click": "activate"
     },
 
     "custom/ipv6": {
@@ -46,7 +54,7 @@
     },
 
     "network#eth": {
-        "interface": "enp3s0f0",
+        "interface": "enp2s0",
         "interval": 2,
         "format-ethernet": "E: {ipaddr} |",
         "format-linked": "E: linked |",
