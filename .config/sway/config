@@ -14,7 +14,7 @@ set $down j
 set $up k
 set $right l
 # Your preferred terminal emulator
-set $term kitty
+set $term st
 # Your preferred application launcher
 set $menu wmenu-run
 
@@ -58,7 +58,7 @@ set $menu wmenu-run
 
 ### Appearance
 # class                 border   background text     indicator child_border
-client.focused          #4c7899  #285577    #ffffff  #2e9ef4   #285577
+client.focused          #ff9e9e  #2a1a1a    #ffffff  #ff9e9e   #ff9e9e
 client.focused_inactive #555555  #1e1e1e    #cccccc  #555555   #555555
 client.unfocused        #333333  #1e1e1e    #888888  #333333   #333333
 client.urgent           #ff5555  #900000    #ffffff  #ff5555   #ff5555
@@ -201,6 +201,10 @@ bindsym $mod+r mode "resize"
 
     # Special key to take a screenshot with grim
     bindsym Print exec grim
+
+output HDMI-A-1 {
+    mirror eDP-1
+}
 
 #
 # Status Bar:
