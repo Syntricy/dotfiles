@@ -7,7 +7,7 @@ rebuild the same setup after a fresh install or distro hop.
 
 ```
 .config/
-├── sway/     # Sway window manager (same keybindings/apps/look as Hyprland)
+├── sway/     # Sway window manager
 ├── hypr/     # Hyprland window manager
 ├── kitty/    # Kitty terminal
 ├── mako/     # Mako notification daemon
@@ -43,6 +43,7 @@ The script will:
 Useful flags:
 
 ```sh
+./install.sh --wm sway        # set up only Sway (or: --wm hyprland / both)
 ./install.sh --configs-only   # only back up and symlink, no packages/shell
 ./install.sh --no-packages    # skip package installation
 ./install.sh --no-shell       # skip Oh My Zsh / p10k / chsh

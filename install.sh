@@ -7,6 +7,8 @@
 #
 # Usage: ./install.sh [options]
 #
+#   --wm sway|hyprland|both   Window manager setup to install (default: ask)
+#   --sway / --hyprland       Shorthand for --wm sway / --wm hyprland
 #   --configs-only   Only back up and symlink configs (no packages/shell)
 #   --no-packages    Skip package installation
 #   --no-shell       Skip Oh My Zsh / Powerlevel10k / chsh setup
@@ -23,6 +25,8 @@ INSTALL_PACKAGES=1
 SETUP_SHELL=1
 ASSUME_YES=0
 AUR_HELPER=""
+WM=""
+SKIP_CONFIGS=()
 
 if [[ -t 1 ]]; then
   BOLD=$'\e[1m'
@@ -53,10 +57,12 @@ existing configs, and symlinks this repository's dotfiles into $HOME.
 
 Usage: ./install.sh [options]
 
+  --wm sway|hyprland|both   Window manager setup to install (default: ask)
+  --sway / --hyprland       Shorthand for --wm sway / --wm hyprland
   --configs-only   Only back up and symlink configs (no packages/shell)
   --no-packages    Skip package installation
   --no-shell       Skip Oh My Zsh / Powerlevel10k / chsh setup
-  --yes, -y        Answer yes to all prompts (non-interactive)
+  --yes, -y        Answer yes to all prompts (non-interactive; picks both)
   -h, --help       Show this help
 EOF
 }
@@ -70,6 +76,12 @@ confirm() {
 
 while (($#)); do
   case "$1" in
+    --wm)
+      [[ $# -ge 2 ]] || die "--wm needs a value: sway, hyprland or both"
+      WM="$2"; shift ;;
+    --wm=*)         WM="${1#*=}" ;;
+    --sway)         WM="sway" ;;
+    --hyprland)     WM="hyprland" ;;
     --configs-only) INSTALL_PACKAGES=0; SETUP_SHELL=0 ;;
     --no-packages)  INSTALL_PACKAGES=0 ;;
     --no-shell)     SETUP_SHELL=0 ;;
@@ -79,6 +91,42 @@ while (($#)); do
   esac
   shift
 done
+
+choose_wm() {
+  if [[ -z "$WM" ]]; then
+    if (( ASSUME_YES )) || [[ ! -t 0 ]]; then
+      WM="both"
+    else
+      while :; do
+        printf '\nChoose the window manager setup to install:\n'
+        printf '  1) Sway\n'
+        printf '  2) Hyprland\n'
+        printf '  3) Both\n'
+        read -r -p 'Selection [1-3]: ' choice || choice=3
+        case "$choice" in
+          1|sway|Sway)         WM="sway"; break ;;
+          2|hyprland|Hyprland) WM="hyprland"; break ;;
+          3|both|Both)         WM="both"; break ;;
+          *) warn "Please enter 1, 2 or 3." ;;
+        esac
+      done
+    fi
+  fi
+
+  case "$WM" in
+    sway|hyprland) ;;
+    both) ;;
+    *) die "Invalid WM '$WM' (use sway, hyprland or both)" ;;
+  esac
+
+  case "$WM" in
+    sway)     SKIP_CONFIGS=(hypr) ;;
+    hyprland) SKIP_CONFIGS=(sway) ;;
+    both)     SKIP_CONFIGS=() ;;
+  esac
+
+  info "Window manager setup: $WM"
+}
 
 require_arch() {
   [[ $EUID -ne 0 ]] || die "Run as your normal user, not root (the script calls sudo when needed)."
@@ -93,9 +141,27 @@ require_arch() {
   fi
 }
 
+missing_pkgs() {
+  local p
+  for p in "$@"; do
+    pacman -Q "$p" >/dev/null 2>&1 || printf '%s\n' "$p"
+  done
+}
+
+install_pacman_list() {
+  local label="$1"; shift
+  local -a missing=()
+  mapfile -t missing < <(missing_pkgs "$@")
+  if ((${#missing[@]})); then
+    info "Installing ${#missing[@]} missing $label package(s): ${missing[*]}"
+    sudo pacman -S --needed --noconfirm "${missing[@]}"
+  else
+    info "All $label packages are already installed."
+  fi
+}
+
 ensure_base() {
-  info "Installing base tools (base-devel, git, curl)..."
-  sudo pacman -S --needed --noconfirm base-devel git curl
+  install_pacman_list "base" base-devel git curl
 }
 
 find_aur_helper() {
@@ -129,20 +195,24 @@ read_pkg_list() {
 }
 
 install_packages() {
-  local -a pkgs=()
+  local -a pkgs=() missing=()
 
   mapfile -t pkgs < <(read_pkg_list "$PACKAGE_DIR/arch.txt")
   if ((${#pkgs[@]})); then
-    info "Installing ${#pkgs[@]} official repository packages..."
-    sudo pacman -S --needed --noconfirm "${pkgs[@]}"
+    install_pacman_list "official repository" "${pkgs[@]}"
   fi
 
   if [[ -f "$PACKAGE_DIR/aur.txt" ]]; then
     mapfile -t pkgs < <(read_pkg_list "$PACKAGE_DIR/aur.txt")
     if ((${#pkgs[@]})); then
-      ensure_aur_helper
-      info "Installing ${#pkgs[@]} AUR packages with $AUR_HELPER..."
-      "$AUR_HELPER" -S --needed --noconfirm "${pkgs[@]}"
+      mapfile -t missing < <(missing_pkgs "${pkgs[@]}")
+      if ((${#missing[@]})); then
+        ensure_aur_helper
+        info "Installing ${#missing[@]} missing AUR package(s) with $AUR_HELPER: ${missing[*]}"
+        "$AUR_HELPER" -S --needed --noconfirm "${missing[@]}"
+      else
+        info "All AUR packages are already installed."
+      fi
     fi
   fi
 }
@@ -187,6 +257,12 @@ link_configs() {
   for src in "$REPO_DIR"/.config/*; do
     [[ -e "$src" ]] || continue
     name="$(basename "$src")"
+
+    if [[ " ${SKIP_CONFIGS[*]} " == *" $name "* ]]; then
+      info "Skipping ~/.config/$name (not selected)"
+      continue
+    fi
+
     dest="$HOME/.config/$name"
 
     if [[ -L "$dest" && "$(readlink -f "$dest")" == "$(readlink -f "$src")" ]]; then
@@ -233,6 +309,7 @@ link_configs() {
 
 main() {
   require_arch
+  choose_wm
 
   info "Repository: $REPO_DIR"
 
@@ -258,9 +335,20 @@ main() {
 
 Next steps:
   * Log out and back in (or reboot) so the shell and session pick up changes.
-  * Pick Sway or Hyprland in your display manager, or start it manually:
-      uwsm start sway.desktop
-      uwsm start hyprland.desktop
+  * Start your selected session (${WM}) from a display manager, or manually:
+EOF
+
+  case "$WM" in
+    sway)
+      echo "      uwsm start sway.desktop" ;;
+    hyprland)
+      echo "      uwsm start hyprland.desktop" ;;
+    both)
+      echo "      uwsm start sway.desktop"
+      echo "      uwsm start hyprland.desktop" ;;
+  esac
+
+  cat <<EOF
   * Machine-specific settings may need editing:
       ~/.config/hypr/monitors.lua       (monitor names/positions)
       ~/.config/waybar/config           (network interface names)

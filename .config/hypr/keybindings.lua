@@ -15,7 +15,7 @@ hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("/bin/anki"))
 hl.bind(mainMod .. " + space", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("kitty -e nvim"))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("st -e nvim"))
 hl.bind(mainMod .. " + D", hl.dsp.window.pseudo()) -- dwindle
 hl.bind(mainMod .. " + S", hl.dsp.layout("togglesplit")) -- dwindle
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("firefox"))

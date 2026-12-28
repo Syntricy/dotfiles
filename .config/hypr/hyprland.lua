@@ -10,9 +10,9 @@ require("monitors")
 -- MY PROGRAMS
 -- Left as globals (no "local") so keybindings.lua can use them too.
 ----------------------------------------------------
-terminal    = "kitty"
+terminal    = "st"
 fileManager = "dolphin"
-menu        = "rofi -show drun -n"
+menu        = "dmenu_run"
 
 ----------------------------------------------------
 -- ENVIRONMENT VARIABLES

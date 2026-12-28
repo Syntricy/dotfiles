@@ -1,100 +1,107 @@
-# Sway configuration - kept in sync with the Hyprland setup (~/.config/hypr).
-# Same apps, keybindings, look and autostart as Hyprland so switching
-# sessions feels identical. Sway-only extras: night light (wlsunset),
-# wl-mirror script and no trackpad.
+# Default config for sway
+#
+# Copy this to ~/.config/sway/config and edit it to your liking.
 #
 # Read `man 5 sway` for a complete reference.
 
 ### Variables
+#
 # Logo key. Use Mod1 for Alt.
 set $mod Mod4
-# Home row direction keys, like vim (used in resize mode)
+# Home row direction keys, like vim
 set $left h
 set $down j
 set $up k
 set $right l
 # Your preferred terminal emulator
-set $term kitty
+set $term st
 # Your preferred application launcher
-set $menu rofi -show drun -n
+set $menu dmenu_run
 
-### Output configuration (same monitors as ~/.config/hypr/monitors.lua)
-output eDP-1 mode 1920x1080@60Hz position 0,0 scale 1
-output HDMI-A-1 mode 1920x1080@120Hz scale 1
+### Output configuration
+# Example configuration:
+#
+#   output HDMI-A-1 resolution 1920x1080 position 1920,0
+#
+# You can get the names of your outputs by running: swaymsg -t get_outputs
+
+### Idle configuration
+#
+# Example configuration:
+#
+# exec swayidle -w \
+#          timeout 300 'swaylock -f -c 000000' \
+#          timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+#          before-sleep 'swaylock -f -c 000000'
+#
+# This will lock your screen after 300 seconds of inactivity, then turn off
+# your displays after another 300 seconds, and turn your screens back on when
+# resumed. It will also lock your screen before your computer goes to sleep.
 
 ### Input configuration
-# Trackpad disabled - trackpoint/buttons only (Sway-specific).
-input type:touchpad {
-    events disabled
-    dwt false
-    tap false
-    natural_scroll false
-    middle_emulation enabled
-}
+#
+# Example configuration:
+#
+   input type:touchpad {
+       events disabled
+       dwt false
+       tap false
+       natural_scroll false
+       middle_emulation enabled
+   }
+#
+#   input type:keyboard {
+#       xkb_layout "eu"
+#   }
+#
+# You can also configure each device individually.
+# Read `man 5 sway-input` for more information about this section.
 
-# Cursor theme (same as Hyprland autostart)
-seat seat0 xcursor_theme Skyrim-by-ru5tyshark-cursors 24
-
-### Appearance (same look as ~/.config/hypr/lookandfeel.lua)
-# 1px borders, no gaps, no rounding, gray active/inactive borders.
-default_border pixel 1
-gaps inner 0
-gaps outer 0
-
+### Appearance
 # class                 border   background text     indicator child_border
-client.focused          #d1d5db  #2a1a1a    #ffffff  #f3f4f6   #d1d5db
-client.focused_inactive #595959  #1e1e1e    #cccccc  #595959   #595959
-client.unfocused        #595959  #1e1e1e    #888888  #595959   #595959
+client.focused          #ff9e9e  #2a1a1a    #ffffff  #ff9e9e   #ff9e9e
+client.focused_inactive #555555  #1e1e1e    #cccccc  #555555   #555555
+client.unfocused        #333333  #1e1e1e    #888888  #333333   #333333
 client.urgent           #ff5555  #900000    #ffffff  #ff5555   #ff5555
 
-### Key bindings (same as ~/.config/hypr/keybindings.lua)
-    # Applications
+### Key bindings 
     bindsym $mod+q exec $term
     bindsym $mod+c kill
-    bindsym $mod+w exec dolphin
+    bindsym $mod+d exec $menu
     bindsym $mod+a exec anki
-    bindsym $mod+n exec $term -e nvim
+    bindsym $mod+n exec $term nvim
     bindsym $mod+x exec codium
+
     bindsym $mod+z exec firefox
-    bindsym $mod+e exec emacsclient -c -a 'emacs'
-    bindsym $mod+space exec $menu
 
-    # Screenshot (region) with swappy
-    bindsym $mod+p exec grim -g "$(slurp)" - | swappy -f -
-    bindsym Print exec grim -g "$(slurp)" - | swappy -f -
 
-    # Random wallpaper from ~/Pictures/Wallpapers
-    bindsym $mod+v exec awww img "$(find ~/Pictures/Wallpapers/ -type f | shuf -n 1)"
-
-    # Window actions
-    bindsym $mod+t floating toggle
-    bindsym $mod+s layout toggle split
-    bindsym $mod+f fullscreen
-    bindsym $mod+d focus mode_toggle
-
-    # Scratchpad (like Hyprland's special:magic workspace)
-    bindsym $mod+m scratchpad show
-    bindsym $mod+Shift+s move scratchpad
+    floating_modifier $mod normal
 
     # Reload the configuration file
     bindsym $mod+Shift+c reload
 
-    # Exit sway (same as Hyprland's $mod+H)
-    bindsym $mod+h exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
-
-    # Floating move/resize with $mod + mouse drag
-    floating_modifier $mod normal
-
+    # Exit sway (logs you out of your Wayland session)
+    bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
 #
 # Moving around:
 #
-    # Move your focus around with arrow keys (same as Hyprland)
+    # Move your focus around
+    bindsym $mod+$left focus left
+    bindsym $mod+$down focus down
+    bindsym $mod+$up focus up
+    bindsym $mod+$right focus right
+    # Or use $mod+[up|down|left|right]
     bindsym $mod+Left focus left
     bindsym $mod+Down focus down
     bindsym $mod+Up focus up
     bindsym $mod+Right focus right
 
     # Move the focused window with the same, but add Shift
+    bindsym $mod+Shift+$left move left
+    bindsym $mod+Shift+$down move down
+    bindsym $mod+Shift+$up move up
+    bindsym $mod+Shift+$right move right
+    # Ditto, with arrow keys
     bindsym $mod+Shift+Left move left
     bindsym $mod+Shift+Down move down
     bindsym $mod+Shift+Up move up
@@ -124,51 +131,78 @@ client.urgent           #ff5555  #900000    #ffffff  #ff5555   #ff5555
     bindsym $mod+Shift+8 move container to workspace number 8
     bindsym $mod+Shift+9 move container to workspace number 9
     bindsym $mod+Shift+0 move container to workspace number 10
-
+    # Note: workspaces can have any name you want, not just numbers.
+    # We just use 1-10 as the default.
 #
-# Layouts:
+# Layout stuff:
 #
+    # You can "split" the current object of your focus with
+    # $mod+b or $mod+v, for horizontal and vertical splits
+    # respectively.
     bindsym $mod+b splith
-    bindsym $mod+Shift+w layout stacking
-    bindsym $mod+Shift+e layout tabbed
+    bindsym $mod+v splitv
 
-#
+    # Switch the current container between different layout styles
+    bindsym $mod+s layout stacking
+    bindsym $mod+w layout tabbed
+    bindsym $mod+e layout toggle split
+
+    # Make the current focus fullscreen
+    bindsym $mod+f fullscreen
+
+    # Toggle the current focus between tiling and floating mode
+    bindsym $mod+Shift+space floating toggle
+
+    # Swap focus between the tiling area and the floating area
+    bindsym $mod+space focus mode_toggle
+
+    # Move focus to the parent container
+    # bindsym $mod+a focus parent
 # Resizing containers:
 #
 mode "resize" {
+    # left will shrink the containers width
+    # right will grow the containers width
+    # up will shrink the containers height
+    # down will grow the containers height
     bindsym $left resize shrink width 10px
     bindsym $down resize grow height 10px
     bindsym $up resize shrink height 10px
     bindsym $right resize grow width 10px
 
+    # Ditto, with arrow keys
     bindsym Left resize shrink width 10px
     bindsym Down resize grow height 10px
     bindsym Up resize shrink height 10px
     bindsym Right resize grow width 10px
 
+    # Return to default mode
     bindsym Return mode "default"
     bindsym Escape mode "default"
 }
 bindsym $mod+r mode "resize"
-
 #
 # Utilities:
 #
-    # Volume via PipeWire (same commands as Hyprland)
-    bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
-    bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
-    bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+
-    bindsym --locked XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+    # Special keys to adjust volume via PulseAudio
+    bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
+    bindsym --locked XF86AudioLowerVolume exec pactl set-sink-volume \@DEFAULT_SINK@ -5%
+    bindsym --locked XF86AudioRaiseVolume exec pactl set-sink-volume \@DEFAULT_SINK@ +5%
+    bindsym --locked XF86AudioMicMute exec pactl set-source-mute \@DEFAULT_SOURCE@ toggle
 
-    # Media via playerctl
+    # Special keys to control media via playerctl
     bindsym --locked XF86AudioPlay exec playerctl play-pause
     bindsym --locked XF86AudioPause exec playerctl play-pause
     bindsym --locked XF86AudioPrev exec playerctl previous
     bindsym --locked XF86AudioNext exec playerctl next
+    bindsym --locked XF86AudioStop exec playerctl stop
 
-    # Brightness
-    bindsym --locked XF86MonBrightnessDown exec brightnessctl -e4 -n2 set 5%-
-    bindsym --locked XF86MonBrightnessUp exec brightnessctl -e4 -n2 set 5%+
+    # Special keys to adjust brightness via brightnessctl
+    bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+    bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+
+    # Special key to take a screenshot with grim
+    bindsym Print exec grim
 
     # Night light (wlsunset): warmer / cooler / toggle
     exec ~/.config/sway/wlsunset-adjust.sh start
@@ -176,16 +210,19 @@ bindsym $mod+r mode "resize"
     bindsym $mod+equal exec ~/.config/sway/wlsunset-adjust.sh cooler
     bindsym $mod+Shift+n exec ~/.config/sway/wlsunset-adjust.sh toggle
 
+# Mirroring is handled by mirror-toggle.sh (wl-mirror); sway has no
+# `output ... mirror` subcommand.
+# output HDMI-A-1 {
+#     mirror eDP-1
+# }
+
 #
-# Autostart (same as ~/.config/hypr/autostart.lua where Sway has an equivalent)
+# Status Bar:
 #
 # Waybar replaces swaybar/i3status so modules can show hover tooltips.
 # Layout and tooltips: ~/.config/waybar/config, styling: ~/.config/waybar/style.css
 # Guard against duplicate instances when the config is reloaded.
 exec pgrep -x waybar >/dev/null || waybar
-
-# Emacs daemon (emacsclient opens instantly)
-exec pgrep -x emacs >/dev/null || emacs --daemon
 
 # Restore last waypaper wallpaper on startup
 exec waypaper --restore
