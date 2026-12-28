@@ -27,6 +27,7 @@ awww
 pavucontrol
 brightnessctl
 playerctl
+wlsunset
 blueman
 
 # --- terminals / editors ---

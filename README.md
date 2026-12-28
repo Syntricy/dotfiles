@@ -7,7 +7,7 @@ rebuild the same setup after a fresh install or distro hop.
 
 ```
 .config/
-├── sway/     # Sway window manager
+├── sway/     # Sway window manager (same keybindings/apps/look as Hyprland)
 ├── hypr/     # Hyprland window manager
 ├── kitty/    # Kitty terminal
 ├── mako/     # Mako notification daemon
