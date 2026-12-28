@@ -191,13 +191,22 @@ ensure_aur_helper() {
 read_pkg_list() {
   local file="$1"
   [[ -f "$file" ]] || die "Missing package list: $file"
-  grep -vE '^[[:space:]]*(#|$)' "$file"
+  sed -e 's/#.*//' -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' "$file" | grep -v '^$'
 }
 
 install_packages() {
   local -a pkgs=() missing=()
 
   mapfile -t pkgs < <(read_pkg_list "$PACKAGE_DIR/arch.txt")
+  case "$WM" in
+    sway)
+      mapfile -t -O "${#pkgs[@]}" pkgs < <(read_pkg_list "$PACKAGE_DIR/sway.txt") ;;
+    hyprland)
+      mapfile -t -O "${#pkgs[@]}" pkgs < <(read_pkg_list "$PACKAGE_DIR/hyprland.txt") ;;
+    both)
+      mapfile -t -O "${#pkgs[@]}" pkgs < <(read_pkg_list "$PACKAGE_DIR/sway.txt")
+      mapfile -t -O "${#pkgs[@]}" pkgs < <(read_pkg_list "$PACKAGE_DIR/hyprland.txt") ;;
+  esac
   if ((${#pkgs[@]})); then
     install_pacman_list "official repository" "${pkgs[@]}"
   fi

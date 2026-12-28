@@ -1,0 +1,4 @@
+# Hyprland-specific packages (official Arch repositories)
+
+hyprland
+xdg-desktop-portal-hyprland

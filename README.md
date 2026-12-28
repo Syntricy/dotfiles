@@ -16,8 +16,10 @@ rebuild the same setup after a fresh install or distro hop.
 └── waybar/   # Waybar status bar
 install.sh    # Bootstrap script
 packages/
-├── arch.txt  # Official repo packages
-└── aur.txt   # AUR packages
+├── arch.txt     # Common official repo packages
+├── sway.txt     # Sway-only official repo packages
+├── hyprland.txt # Hyprland-only official repo packages
+└── aur.txt      # AUR packages
 .zshrc        # Zsh configuration (Oh My Zsh + Powerlevel10k)
 .p10k.zsh     # Powerlevel10k prompt configuration
 ```
@@ -32,7 +34,9 @@ cd dotfiles
 
 The script will:
 
-1. Install the packages in `packages/arch.txt` and `packages/aur.txt`
+1. Ask whether to set up Sway, Hyprland or both (or take `--wm`), then install
+   the packages in `packages/arch.txt`, the chosen WM list
+   (`packages/sway.txt` / `packages/hyprland.txt`) and `packages/aur.txt`
    (building `yay` first if no AUR helper is present).
 2. Install Oh My Zsh and the Powerlevel10k theme.
 3. Back up any existing configs to `~/.config-backup-<timestamp>/`.

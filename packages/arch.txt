@@ -1,4 +1,4 @@
-# Official Arch repository packages (installed with: sudo pacman -S --needed)
+# Common official repository packages (installed with: sudo pacman -S --needed)
 
 # --- base tools ---
 base-devel
@@ -8,9 +8,7 @@ curl
 # --- shell ---
 zsh
 
-# --- window managers / session ---
-sway
-hyprland
+# --- session helpers ---
 uwsm
 
 # --- desktop components ---
@@ -18,8 +16,6 @@ waybar
 wmenu
 rofi
 mako
-swayidle
-swaylock
 grim
 slurp
 swappy
@@ -27,15 +23,14 @@ awww
 pavucontrol
 brightnessctl
 playerctl
-wlsunset
 blueman
 libnotify
 python
 
 # --- terminals / editors ---
-st
 dmenu
-xorg-xwayland   # dmenu is an X11 client; needed under Wayland
+# dmenu is an X11 client; xorg-xwayland is needed for it under Wayland
+xorg-xwayland
 kitty
 neovim
 emacs
@@ -56,13 +51,12 @@ bluez
 bluez-utils
 polkit
 xdg-desktop-portal
-xdg-desktop-portal-hyprland
-xdg-desktop-portal-wlr
 xdg-desktop-portal-gtk
 
 # --- fonts ---
 otf-font-awesome
 noto-fonts
 noto-fonts-emoji
+ttf-meslo-nerd
 
 # NOTE: swaynag is shipped with the sway package, so it is not listed here.

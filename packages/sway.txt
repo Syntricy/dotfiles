@@ -1,0 +1,7 @@
+# Sway-specific packages (official Arch repositories)
+
+sway
+swayidle
+swaylock
+wlsunset
+xdg-desktop-portal-wlr
