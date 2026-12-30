@@ -71,7 +71,6 @@ client.urgent           #ff5555  #900000    #ffffff  #ff5555   #ff5555
     bindsym $mod+a exec anki
     bindsym $mod+n exec $term nvim
     bindsym $mod+x exec codium
-
     bindsym $mod+z exec firefox
 
 
@@ -204,8 +203,7 @@ bindsym $mod+r mode "resize"
     # Special key to take a screenshot with grim
     bindsym Print exec grim
 
-    # Night light (wlsunset): warmer / cooler / toggle
-    exec ~/.config/sway/wlsunset-adjust.sh start
+    # Night light (wlsunset): manually toggle with $mod+Shift+n, adjust with -/=
     bindsym $mod+minus exec ~/.config/sway/wlsunset-adjust.sh warmer
     bindsym $mod+equal exec ~/.config/sway/wlsunset-adjust.sh cooler
     bindsym $mod+Shift+n exec ~/.config/sway/wlsunset-adjust.sh toggle

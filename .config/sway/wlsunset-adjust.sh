@@ -4,7 +4,7 @@
 #   wlsunset-adjust.sh warmer  -> 250 K warmer (lower colour temperature)
 #   wlsunset-adjust.sh cooler  -> 250 K cooler (higher colour temperature)
 #   wlsunset-adjust.sh toggle  -> start at saved temp / stop
-#   wlsunset-adjust.sh start   -> start if not running (login autostart)
+#   wlsunset-adjust.sh start   -> start if not running
 #
 # wlsunset has no runtime temperature control, so changing the temperature
 # means restarting it. The high temperature is set 1 K above the low one
