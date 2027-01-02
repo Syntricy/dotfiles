@@ -25,6 +25,11 @@ set $menu dmenu_run
 #
 # You can get the names of your outputs by running: swaymsg -t get_outputs
 
+# AOC 24B36H3 on VGA must stay at 60 Hz: 75 Hz needs a 174.5 MHz pixel clock,
+# which is too close to the monitor's 180 MHz analog limit and shifts/clips
+# the left edge of the picture. 60 Hz uses 148.5 MHz and samples cleanly.
+output VGA-1 resolution 1920x1080@60Hz position 0,0
+
 ### Idle configuration
 #
 # Example configuration:
