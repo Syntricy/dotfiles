@@ -49,8 +49,8 @@ export LANG=en_US.UTF-8
  fi
 
 
-alias akeru="uwsm start sway.desktop"
-alias akeruu="uwsm start hyprland.desktop"
+alias akeru="uwsm start -g -1 sway.desktop"
+alias akeruu="uwsm start -g -1 hyprland.desktop"
 alias tojiru=poweroff
 alias key="vim .config/hypr/keybindings.conf"
 alias mina="wine /home/syntricy/Games/Mina/MinaTheHollower.exe"
@@ -72,7 +72,7 @@ export DOTFILES="${DOTFILES:-$HOME/dotfiles}"
 backup() {
   local repo="$DOTFILES"
   local -a dirs=(sway hypr kitty mako nvim rofi waybar)
-  local -a files=(.zshrc .p10k.zsh)
+  local -a files=(.zshrc .zprofile .p10k.zsh)
   local d f
 
   if [[ ! -d "$repo/.git" ]]; then
@@ -122,7 +122,7 @@ dotpull() {
   local repo="$DOTFILES"
   local stamp backup
   local -a dirs=(sway hypr kitty mako nvim rofi waybar)
-  local -a files=(.zshrc .p10k.zsh)
+  local -a files=(.zshrc .zprofile .p10k.zsh)
   local d f src dest changed=0
 
   if [[ ! -d "$repo/.git" ]]; then

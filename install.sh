@@ -290,7 +290,7 @@ link_configs() {
     info "Linked ~/.config/$name"
   done
 
-  for name in .zshrc .p10k.zsh; do
+  for name in .zshrc .zprofile .p10k.zsh; do
     src="$REPO_DIR/$name"
     [[ -e "$src" ]] || continue
     dest="$HOME/$name"

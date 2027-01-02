@@ -3,5 +3,5 @@
 waypaper
 vscodium-bin
 ttf-ms-fonts
-st
+st-community-git
 spotify

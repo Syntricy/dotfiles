@@ -21,6 +21,7 @@ packages/
 ├── hyprland.txt # Hyprland-only official repo packages
 └── aur.txt      # AUR packages
 .zshrc        # Zsh configuration (Oh My Zsh + Powerlevel10k)
+.zprofile     # Login-shell startup (fastfetch on tty only)
 .p10k.zsh     # Powerlevel10k prompt configuration
 ```
 
@@ -40,8 +41,8 @@ The script will:
    (building `yay` first if no AUR helper is present).
 2. Install Oh My Zsh and the Powerlevel10k theme.
 3. Back up any existing configs to `~/.config-backup-<timestamp>/`.
-4. Symlink this repo's configs into `~/.config/` and `.zshrc` / `.p10k.zsh`
-   into `$HOME`.
+4. Symlink this repo's configs into `~/.config/` and `.zshrc` / `.zprofile` /
+   `.p10k.zsh` into `$HOME`.
 5. Set zsh as your default shell.
 
 Useful flags:
@@ -71,13 +72,14 @@ cd dotfiles
 
 # Copy the configs
 cp -r .config/* ~/.config/
-cp .zshrc .p10k.zsh ~/
+cp .zshrc .zprofile .p10k.zsh ~/
 ```
 
 Or symlink them instead of copying:
 
 ```sh
 ln -sf "$PWD/.zshrc" ~/.zshrc
+ln -sf "$PWD/.zprofile" ~/.zprofile
 ln -sf "$PWD/.p10k.zsh" ~/.p10k.zsh
 for dir in .config/*; do
   ln -sfn "$PWD/$dir" "$HOME/.config/$(basename "$dir")"
